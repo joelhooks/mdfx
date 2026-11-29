@@ -1,4 +1,6 @@
 import { Schema } from "effect";
+// oxlint-disable-next-line no-unused-vars -- Declaration emit names MdfxDiagnostics' base type through this import; without it, a build inside node_modules/mdfx fails with TS2883.
+import type { YieldableError } from "effect/Cause";
 
 const Diagnostic = Schema.Struct({
   code: Schema.Literals([

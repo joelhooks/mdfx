@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
@@ -33,7 +33,8 @@
     "lint": "oxfmt --check src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml && oxlint --type-aware",
     "check": "pnpm typecheck && pnpm lint",
     "test": "pnpm build && vitest run",
-    "gate": "pnpm check && pnpm test && pnpm build"
+    "gate": "pnpm check && pnpm test && pnpm build",
+    "check:nested": "bash scripts/check-nested-install.sh"
   },
   "dependencies": {
     "@types/mdast": "4.0.4",
