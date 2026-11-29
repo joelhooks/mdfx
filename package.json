@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
@@ -31,7 +31,7 @@
   },
   "scripts": {
     "build": "effect-tsgo patch && tsc -p tsconfig.build.json",
-    "prepare": "pnpm build",
+    "prepare": "effect-tsgo patch && tsc -p tsconfig.build.json",
     "typecheck": "pnpm build && tsc --noEmit -p tsconfig.json",
     "format": "oxfmt --write src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml",
     "lint": "oxfmt --check src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml && oxlint --type-aware",

@@ -9,7 +9,7 @@ mkdir -p "$work/node_modules"
 git clone --quiet "$root" "$work/node_modules/mdfx"
 cd "$work/node_modules/mdfx"
 
-if ! pnpm install --frozen-lockfile; then
+if ! pnpm install --frozen-lockfile --pm-on-fail=ignore; then
   echo "Nested install failed. Hosts such as bun run prepare in place under node_modules/mdfx. Fix: name every inferred external type through an import in its source file, then rerun \`pnpm check:nested\`." >&2
   exit 1
 fi
