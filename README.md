@@ -4,20 +4,15 @@
 
 ## Install
 
-Use Node 24.18.0 or newer and pnpm 11.3.0. In the host's `package.json` dependencies, replace `<commit-sha>` with the reviewed full commit SHA:
+In the host's `package.json` dependencies, replace `<release-commit-sha>` with the reviewed full commit SHA from the `release` branch:
 
 ```json
-"mdfx": "git+https://github.com/joelhooks/mdfx.git#<commit-sha>"
+"mdfx": "git+https://github.com/joelhooks/mdfx.git#<release-commit-sha>"
 ```
 
-Allow the package's `prepare` build in the host's `pnpm-workspace.yaml`, then run `pnpm install`:
+Run `pnpm install` or `bun install`. The release includes JavaScript and declarations. It runs no install scripts and needs neither pnpm `allowBuilds` nor Bun `trustedDependencies`. `main` is source only and cannot be installed as a host dependency. To develop MDFX, use Node 24.18.0 or newer and pnpm 11.3.0, then run `pnpm install --frozen-lockfile` and `pnpm build`.
 
-```yaml
-allowBuilds:
-  mdfx: true
-```
-
-Import the compiler from `mdfx` and the rat-stack registry from `mdfx/rat-stack`. Neither entry requires a rat-stack workspace.
+Import the compiler from `mdfx` and the rat-stack registry from `mdfx/rat-stack`. Neither entry requires a rat-stack workspace. Build host component props schemas with `import { Schema } from "mdfx/schema"`, not the host's own `effect` install.
 
 ## The standard
 
@@ -132,4 +127,6 @@ Run `node scripts/measure-corpus.ts <root>` to print the read-only SVX corpus co
 
 ## Versioning
 
-Hosts pin a reviewed Git commit SHA. The heading names the documented compiler surface version.
+Bump the package version on `main` and commit it. From that clean checkout, run `pnpm gate` and `pnpm check:release`. Run `scripts/release-commit.sh <release-checkout>` with a separate clone on `release` (the script creates the branch if needed). The release commit records the source SHA as `mdfxSource`. Verify it with `scripts/check-release.sh 'git+file:///path/to/release-checkout#<release-commit-sha>'` before pushing either branch. The scripts do not push or publish to npm.
+
+The heading names the documented compiler surface version.

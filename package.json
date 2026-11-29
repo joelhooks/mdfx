@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "private": true,
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
@@ -31,14 +31,13 @@
   },
   "scripts": {
     "build": "effect-tsgo patch && tsc -p tsconfig.build.json",
-    "prepare": "effect-tsgo patch && tsc -p tsconfig.build.json",
     "typecheck": "pnpm build && tsc --noEmit -p tsconfig.json",
     "format": "oxfmt --write src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml",
     "lint": "oxfmt --check src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml && oxlint --type-aware",
     "check": "pnpm typecheck && pnpm lint",
     "test": "pnpm build && vitest run",
     "gate": "pnpm check && pnpm test && pnpm build",
-    "check:nested": "bash scripts/check-nested-install.sh"
+    "check:release": "bash scripts/check-release-tree.sh"
   },
   "dependencies": {
     "@types/mdast": "4.0.4",
