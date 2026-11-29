@@ -5,11 +5,13 @@ import { expectTypeOf } from "vitest";
 import {
   inspectMdfx,
   mdfxPlainText,
+  mdfxRegistryFromSvelte,
   parseMdfx,
   rehypeMdfxEscape,
 } from "../src/index.ts";
 import type { MdfxDocument, PartialMdfxDocument } from "../src/index.ts";
 import { ratStackMdfxRegistry as registry } from "../src/rat-stack.ts";
+import { Schema as MdfxSchema } from "../src/schema.ts";
 
 const options = { registry, sourcePath: "host-proof.mdfx" };
 
@@ -158,4 +160,28 @@ it.effect("host proof: nested Ref inside a list item", () =>
       },
     ]);
   })
+);
+
+it.effect(
+  "host proof: a schema file built from mdfx/schema decodes its props",
+  () =>
+    Effect.gen(function* schemaFromMdfx() {
+      const pill = mdfxRegistryFromSvelte([
+        {
+          name: "Pill",
+          props: MdfxSchema.Struct({
+            tone: MdfxSchema.Literals(["ok", "bad"]),
+          }),
+        },
+      ]);
+      const pillOptions = { registry: pill, sourcePath: "pill.mdfx" };
+
+      yield* parseMdfx('<Pill tone="ok" />', pillOptions);
+
+      const rejected = inspectMdfx('<Pill tone="loud" />', pillOptions);
+
+      expect(rejected.diagnostics.map(({ code }) => code)).toStrictEqual([
+        "BadProps",
+      ]);
+    })
 );

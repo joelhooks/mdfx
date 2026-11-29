@@ -105,6 +105,8 @@ An invalid result must still fail the build. For publishing, use `parseMdfx`; it
 
 The host discovers its `.brain/components/<Name>.svelte` files and loads each optional sibling `<Name>.schema.ts`. The host passes `[{ name: "Name", props: loadedSchema }]` to `mdfxRegistryFromSvelte`. Without `props`, the entry accepts `Record<string, string>`. The builder does no discovery or imports of its own. The host still binds each name to a Svelte component in its own compiler or layout.
 
+Build every props schema with MDFX's own Effect copy: in each `<Name>.schema.ts`, write `import { Schema } from "mdfx/schema"`. A schema built with the host's separate `effect` install can fail every decode with `BadProps`, valid props included, because the two copies do not share schema internals. `mdfx/schema` re-exports the `Schema` module from the `effect` version MDFX pins.
+
 A Svelte host must install both plugins in this order:
 
 ```ts

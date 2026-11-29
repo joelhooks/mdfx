@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
@@ -23,6 +23,10 @@
     "./rat-stack": {
       "types": "./dist/rat-stack.d.ts",
       "import": "./dist/rat-stack.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
     }
   },
   "scripts": {

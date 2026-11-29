@@ -14,7 +14,7 @@ if ! pnpm install --frozen-lockfile; then
   exit 1
 fi
 
-for declaration in index diagnostics rat-stack; do
+for declaration in index diagnostics rat-stack schema; do
   if [ ! -f "dist/$declaration.d.ts" ]; then
     echo "Nested install emitted no dist/$declaration.d.ts. A host type-checks against the declarations prepare writes. Fix: run \`pnpm check:nested\` and resolve the TS declaration errors it prints." >&2
     exit 1
