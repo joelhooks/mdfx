@@ -1,0 +1,63 @@
+{
+  "name": "mdfx",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Markdown with Schema-checked components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelhooks/mdfx.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PROVENANCE.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rat-stack": {
+      "types": "./dist/rat-stack.d.ts",
+      "import": "./dist/rat-stack.js"
+    }
+  },
+  "scripts": {
+    "build": "effect-tsgo patch && tsc -p tsconfig.build.json",
+    "prepare": "pnpm build",
+    "typecheck": "pnpm build && tsc --noEmit -p tsconfig.json",
+    "format": "oxfmt --write src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml",
+    "lint": "oxfmt --check src scripts test *.ts *.json AGENTS.md README.md PROVENANCE.md docs pnpm-workspace.yaml && oxlint --type-aware",
+    "check": "pnpm typecheck && pnpm lint",
+    "test": "pnpm build && vitest run",
+    "gate": "pnpm check && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "@types/mdast": "4.0.4",
+    "effect": "4.1.4",
+    "htmlparser2": "12.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-stringify": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@effect/tsgo": "0.55.0",
+    "@effect/vitest": "4.1.4",
+    "@types/node": "24.19.2",
+    "oxfmt": "0.73.0",
+    "oxlint": "1.88.0",
+    "oxlint-tsgolint": "7.0.2004",
+    "typescript": "7.0.2",
+    "ultracite": "8.0.1",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "packageManager": "pnpm@11.3.0"
+}
