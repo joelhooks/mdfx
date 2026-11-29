@@ -1,0 +1,42 @@
+{
+  "name": "mdfx",
+  "version": "0.3.4",
+  "description": "Markdown with Schema-checked components",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelhooks/mdfx.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rat-stack": {
+      "types": "./dist/rat-stack.d.ts",
+      "import": "./dist/rat-stack.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PROVENANCE.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@types/mdast": "4.0.4",
+    "effect": "4.1.4",
+    "htmlparser2": "12.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-stringify": "11.0.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
+  },
+  "mdfxSource": "7de6d12072e29b6a1fa7aa9b6f67aef689344890"
+}
