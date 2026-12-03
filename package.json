@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
   "repository": {
@@ -30,7 +30,7 @@
   ],
   "dependencies": {
     "@types/mdast": "4.0.4",
-    "effect": "4.1.4",
+    "effect": "4.2.0",
     "htmlparser2": "12.0.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
@@ -38,5 +38,5 @@
     "unified": "11.0.5",
     "yaml": "2.9.1"
   },
-  "mdfxSource": "7de6d12072e29b6a1fa7aa9b6f67aef689344890"
+  "mdfxSource": "1324c5614cf0ea35a318058e0ecc6260d713743e"
 }
