@@ -1,6 +1,6 @@
 {
   "name": "mdfx",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "private": true,
   "description": "Markdown with Schema-checked components",
   "license": "MIT",
@@ -41,7 +41,7 @@
   },
   "dependencies": {
     "@types/mdast": "4.0.4",
-    "effect": "4.1.4",
+    "effect": "4.2.0",
     "htmlparser2": "12.0.0",
     "remark-gfm": "4.0.1",
     "remark-parse": "11.0.0",
@@ -51,7 +51,7 @@
   },
   "devDependencies": {
     "@effect/tsgo": "0.55.0",
-    "@effect/vitest": "4.1.4",
+    "@effect/vitest": "4.2.0",
     "@types/node": "24.19.2",
     "oxfmt": "0.73.0",
     "oxlint": "1.88.0",
