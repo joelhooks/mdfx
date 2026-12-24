@@ -8,6 +8,6 @@ MDFX compiles Markdown with Schema-checked components. Hosts own rendering, file
 - Keep diagnostics in source order with original coordinates and Schema paths where relevant. Errors read `<what>. <why>. Fix: <step>`.
 - Preserve the terminal HAST escape pass for Svelte. It protects text serialization; it is not an HTML sanitizer.
 - Plant and revert a bug before trusting a new property. Keep host proofs independently named in `test/host-proof.test.ts`.
-- Keep dependencies exact. Read the installed `effect/AGENTS.md` and pinned source before changing Effect APIs.
+- Pin dependencies exactly except for `effect`. Use `~4.2.0` so hosts can share a runtime. Lock the development version to the same patch as `@effect/vitest`. Read the installed `effect/AGENTS.md` and matching source before changing Effect APIs.
 - After cloning for development, run `pnpm dlx lefthook@2.2.2 install`. Never bypass the hook. `pnpm gate` runs types, lint, tests and build; CI runs the same gate.
 - Hosts pin reviewed Git commits. Never publish to npm as part of this repo's gate. See `PROVENANCE.md` for credits.
